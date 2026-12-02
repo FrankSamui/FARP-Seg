@@ -1,4 +1,7 @@
 #define AppVersion "0.1.0"
+#ifndef AppBuildDir
+  #define AppBuildDir "..\dist\FARP-Seg"
+#endif
 [Setup]
 AppId={{957064A9-0316-488A-B70F-7F70B2077492}
 AppName=FARP-Seg
@@ -27,7 +30,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 [Files]
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\dist\FARP-Seg\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#AppBuildDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
 Name: "{group}\FARP-Seg"; Filename: "{app}\FARP-Seg.exe"
 Name: "{autodesktop}\FARP-Seg"; Filename: "{app}\FARP-Seg.exe"; Tasks: desktopicon

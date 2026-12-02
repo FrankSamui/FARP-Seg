@@ -17,7 +17,7 @@ Run the Windows x86-64 installer, then open **FARP-Seg** from the Start menu. Py
 The Linux x86-64 package provides file-based processing without a graphical interface. It requires glibc 2.35 or later, such as Ubuntu 22.04 or a compatible distribution. Python and the processing dependencies are included.
 
 ```bash
-tar -xzf FARP-Seg-0.1.0-linux-x86_64.tar.gz
+tar -xJf FARP-Seg-0.1.0-linux-x86_64.tar.xz
 cd FARP-Seg-linux-x86_64
 ./farp-seg segment --sample --output cells.tif
 ```

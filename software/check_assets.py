@@ -12,7 +12,10 @@ def main():
     for fold in range(3):
         a14=root/f'a14_fold{fold}.txt'
         assert hashlib.sha256(a14.read_bytes()).hexdigest()==original['fold_artifacts'][str(fold)]['model_sha256']
-        assert lgb.Booster(model_file=str(a14)).num_feature()==14
+        booster=lgb.Booster(model_file=str(a14))
+        assert booster.num_feature()==14
+        prediction=booster.predict(np.zeros((2,14),dtype=np.float32),num_threads=1)
+        assert prediction.shape==(2,) and np.isfinite(prediction).all()
         assets=Assets(fold,1)
         for name in assets.manifest['sha256']:
             if name.startswith(f'fold{fold}/'):assets.path(name.split('/',1)[1]);verified.append(name)

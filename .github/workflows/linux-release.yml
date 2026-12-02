@@ -20,9 +20,9 @@ jobs:
       - run: python -m PyInstaller --noconfirm packaging/linux.spec
       - run: |
           cp README.md LICENSE dist/FARP-Seg-linux-x86_64/
-          tar -C dist -czf FARP-Seg-0.1.0-linux-x86_64.tar.gz FARP-Seg-linux-x86_64
+          tar -C dist -cJf FARP-Seg-0.1.0-linux-x86_64.tar.xz FARP-Seg-linux-x86_64
       - name: Publish package
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.tag }}
-        run: gh release upload "$RELEASE_TAG" FARP-Seg-0.1.0-linux-x86_64.tar.gz --clobber
+        run: gh release upload "$RELEASE_TAG" FARP-Seg-0.1.0-linux-x86_64.tar.xz --clobber

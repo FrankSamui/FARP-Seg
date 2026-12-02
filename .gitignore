@@ -13,3 +13,5 @@ build/
 dist/
 release-assets/
 *.log
+build-*/
+dist-*/
