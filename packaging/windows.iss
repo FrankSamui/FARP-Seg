@@ -14,7 +14,14 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\release-assets
+#ifdef SplitSetup
+DiskSpanning=yes
+DiskSliceSize=94371840
+SlicesPerDisk=1
+OutputBaseFilename=FARP-Seg-{#AppVersion}-windows-x86_64-setup-parts
+#else
 OutputBaseFilename=FARP-Seg-{#AppVersion}-windows-x86_64-setup
+#endif
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern

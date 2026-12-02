@@ -12,6 +12,8 @@ Download the packages from [GitHub Releases](https://github.com/FrankSamui/FARP-
 
 Run the Windows x86-64 installer, then open **FARP-Seg** from the Start menu. Python is included. The application starts in English; use the language selector to switch between **English** and **中文**.
 
+For the multi-file installer, keep the setup executable and all accompanying `.bin` files in the same folder before running setup.
+
 ### Linux
 
 The Linux x86-64 package provides file-based processing without a graphical interface. It requires glibc 2.35 or later, such as Ubuntu 22.04 or a compatible distribution. Python and the processing dependencies are included.
