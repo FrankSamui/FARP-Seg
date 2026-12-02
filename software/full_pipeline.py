@@ -11,7 +11,7 @@ from kernels import fill, rays, tracks, repartition as rp, geometry, post
 from kernels.pf_graph import PFComponentGraph
 import historical_core as old
 
-ROOT=Path(__file__).resolve().parent
+from runtime_paths import ASSETS as ROOT
 MODELS=ROOT/'resources/models/full'
 
 

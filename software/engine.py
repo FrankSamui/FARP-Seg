@@ -14,7 +14,7 @@ from skimage.segmentation import watershed
 from skimage.measure import label
 import historical_core as old
 
-ROOT = Path(__file__).resolve().parent
+from runtime_paths import ASSETS as ROOT
 
 def json_value(value):
     if isinstance(value,np.generic):return value.item()

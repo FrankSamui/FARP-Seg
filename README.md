@@ -1,10 +1,43 @@
 # FARP-Seg
 
-FARP-Seg converts three-dimensional membrane prediction volumes into cell instance segmentations. It combines region filling, learned agglomeration, risk-aware repartitioning, fragment stitching, and morphological cleanup in a desktop application.
+FARP-Seg converts three-dimensional membrane prediction volumes into cell instance segmentations. It combines region filling, learned agglomeration, risk-aware repartitioning, fragment stitching, and morphological cleanup, with a Windows desktop application and a Linux command-line application.
 
 The interface supports English and Chinese, synchronized prediction and segmentation views, and adjustable processing parameters. Inference runs locally on the CPU.
 
-## Installation
+## Downloads
+
+Download the packages from [GitHub Releases](https://github.com/FrankSamui/FARP-Seg/releases/latest) or [Gitee Releases](https://gitee.com/franksamui/FARP-Seg/releases).
+
+### Windows
+
+Run the Windows x86-64 installer, then open **FARP-Seg** from the Start menu. Python is included. The application starts in English; use the language selector to switch between **English** and **中文**.
+
+### Linux
+
+The Linux x86-64 package provides file-based processing without a graphical interface. It requires glibc 2.35 or later, such as Ubuntu 22.04 or a compatible distribution. Python and the processing dependencies are included.
+
+```bash
+tar -xzf FARP-Seg-0.1.0-linux-x86_64.tar.gz
+cd FARP-Seg-linux-x86_64
+./farp-seg segment --sample --output cells.tif
+```
+
+Process a prediction volume:
+
+```bash
+./farp-seg segment --input prediction.tif --output cells.tif
+```
+
+Preprocessing is available as a separate command:
+
+```bash
+./farp-seg preprocess --input prediction.tif --output enhanced.npy
+./farp-seg segment --input prediction.tif --preprocessed enhanced.npy --output cells.tif
+```
+
+Command-line messages default to English. Add `--language zh` to either command for Chinese messages. Use `./farp-seg segment --help` for the available parameters. Press **Ctrl+C** to stop a task.
+
+## Run from source
 
 Use Python 3.11. The desktop application has been tested on Windows.
 
@@ -82,7 +115,7 @@ Processing time and memory use depend on the volume dimensions and selected sett
 
 ## Output
 
-Each segmentation run is saved in a separate directory under `software/outputs/`:
+The desktop application saves each segmentation run in a separate output directory. The Windows installation uses `%LOCALAPPDATA%\FARP-Seg\outputs`; running from source uses `software/outputs/`. The command-line application writes to the path specified by `--output`.
 
 - `segment.npy`: the final instance label volume.
 - `segment.json`: processing parameters, model information, and execution metadata.

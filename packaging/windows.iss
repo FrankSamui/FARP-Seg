@@ -1,0 +1,35 @@
+#define AppVersion "0.1.0"
+[Setup]
+AppId={{957064A9-0316-488A-B70F-7F70B2077492}
+AppName=FARP-Seg
+AppVersion={#AppVersion}
+AppPublisher=FARP-Seg
+AppPublisherURL=https://github.com/FrankSamui/FARP-Seg
+DefaultDirName={localappdata}\Programs\FARP-Seg
+DefaultGroupName=FARP-Seg
+PrivilegesRequired=lowest
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+OutputDir=..\release-assets
+OutputBaseFilename=FARP-Seg-{#AppVersion}-windows-x86_64-setup
+Compression=lzma2/max
+SolidCompression=yes
+WizardStyle=modern
+UninstallDisplayIcon={app}\FARP-Seg.exe
+LanguageDetectionMethod=none
+DisableProgramGroupPage=yes
+LicenseFile=..\LICENSE
+[Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "chinesesimplified"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
+[Files]
+Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\FARP-Seg\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+[Icons]
+Name: "{group}\FARP-Seg"; Filename: "{app}\FARP-Seg.exe"
+Name: "{autodesktop}\FARP-Seg"; Filename: "{app}\FARP-Seg.exe"; Tasks: desktopicon
+[Run]
+Filename: "{app}\FARP-Seg.exe"; Description: "{cm:LaunchProgram,FARP-Seg}"; Flags: nowait postinstall skipifsilent

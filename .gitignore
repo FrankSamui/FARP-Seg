@@ -8,3 +8,8 @@ software/outputs/
 software/figures/
 software/sample_folders.json
 software/paper_workspace.json
+
+build/
+dist/
+release-assets/
+*.log

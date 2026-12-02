@@ -3,9 +3,9 @@ from pathlib import Path
 import json
 import hashlib
 
-DATABASE = Path(__file__).resolve().parent / 'resources/sample'
-SOFTWARE = Path(__file__).resolve().parent
-FOLDERS = SOFTWARE/'sample_folders.json'
+from runtime_paths import ASSETS as SOFTWARE, STATE
+DATABASE = SOFTWARE/'resources/sample'
+FOLDERS = STATE/'sample_folders.json'
 VOLUME_SUFFIXES={'.tif','.tiff','.npy','.npz','.h5','.hdf5'}
 
 
@@ -35,6 +35,7 @@ def add_sample_folder(folder):
     try:folders=json.loads(FOLDERS.read_text(encoding='utf-8'))
     except (OSError,ValueError):folders=[]
     if str(folder) not in folders:folders.append(str(folder))
+    FOLDERS.parent.mkdir(parents=True,exist_ok=True)
     FOLDERS.write_text(json.dumps(folders,ensure_ascii=False,indent=2),encoding='utf-8')
 
 

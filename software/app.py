@@ -12,6 +12,7 @@ import numpy as np
 from PyQt5 import QtCore, QtGui, QtWidgets as W
 from engine import DEFAULTS, ROOT, read_volume, export_volume
 from inputs import DATABASE, predictions, resolve_input, database_defaults, available_samples, add_sample_folder
+from runtime_paths import OUTPUTS, STATE
 from i18n import tr, set_language, translate_widgets, ChineseDialogs
 
 STYLE = """QWidget { background:#101216; color:#d5d9e2; font-family:'Microsoft YaHei UI','Segoe UI'; font-size:12px; }
@@ -611,7 +612,7 @@ class MainWindow(W.QMainWindow):
             estimate=self.raw.size*(48/cfg['xy_step']**2+8)
             if estimate>mem.available*.8:
                 self.warn_memory()
-        work=ROOT/'outputs'/uuid.uuid4().hex[:12]; work.mkdir(parents=True)
+        work=OUTPUTS/uuid.uuid4().hex[:12]; work.mkdir(parents=True)
         self.output_path=work/'segment.npy'
         request=work/'request.json'; request.write_text(json.dumps(dict(input=str(self.path.resolve()),output=str(self.output_path),config=cfg)),encoding='utf-8')
         self.process_kind='segmentation'
@@ -621,7 +622,7 @@ class MainWindow(W.QMainWindow):
     def run_preprocessing(self):
         if self.process is not None and self.process_kind=='preprocessing':self.cancel();return
         if self.busy() or self.raw is None:return
-        work=ROOT/'outputs'/('prep_'+uuid.uuid4().hex[:12]);work.mkdir(parents=True)
+        work=OUTPUTS/('prep_'+uuid.uuid4().hex[:12]);work.mkdir(parents=True)
         self.preprocess_output=work/'preprocessed.npy'
         request=work/'request.json'
         request.write_text(json.dumps(dict(input=str(self.path.resolve()),output=str(self.preprocess_output),
@@ -641,7 +642,12 @@ class MainWindow(W.QMainWindow):
         executable=Path(sys.executable)
         if executable.name.lower()=='pythonw.exe': executable=executable.with_name('python.exe')
         self.set_busy(True); self.progress.setRange(0,100); self.progress.setValue(1)
-        self.process.start(str(executable),['-u',str(ROOT/module),str(request)])
+        if getattr(sys,'frozen',False):
+            executable=Path(sys.executable).with_name('FARP-Seg-worker.exe')
+            arguments=['--worker',module.removesuffix('.py'),str(request)]
+        else:
+            arguments=['-u',str(ROOT/module),str(request)]
+        self.process.start(str(executable),arguments)
 
     def read_progress(self):
         if self.process is None: return
@@ -723,7 +729,7 @@ class MainWindow(W.QMainWindow):
 
     def export(self):
         if self.busy() or self.segment is None: return
-        path,selected=W.QFileDialog.getSaveFileName(self,tr('导出 segment'),str(ROOT/'outputs'/f'{self.path.stem}_segment.tif'),'TIFF (*.tif);;NumPy (*.npy);;HDF5 (*.h5)',options=W.QFileDialog.DontUseNativeDialog)
+        path,selected=W.QFileDialog.getSaveFileName(self,tr('导出 segment'),str(OUTPUTS/f'{self.path.stem}_segment.tif'),'TIFF (*.tif);;NumPy (*.npy);;HDF5 (*.h5)',options=W.QFileDialog.DontUseNativeDialog)
         if not path: return
         if not Path(path).suffix: path += '.npy' if 'NumPy' in selected else '.h5' if 'HDF5' in selected else '.tif'
         if Path(path).resolve()==self.path.resolve(): self.error('输出不能覆盖输入 prediction。'); return
