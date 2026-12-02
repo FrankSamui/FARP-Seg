@@ -13,6 +13,7 @@ def prune_runtime(packages):
     for folder in sorted(packages.rglob('tests'),key=lambda p:len(p.parts),reverse=True):
         if folder.is_dir():shutil.rmtree(folder)
     qt=packages/'PyQt5'
+    if (qt/'Qt5/qml').exists():shutil.rmtree(qt/'Qt5/qml')
     for file in qt.glob('*.pyd'):
         if not file.name.startswith(('QtCore.','QtGui.','QtWidgets.','sip.')):file.unlink()
     for file in qt.rglob('*.pyi'):file.unlink()

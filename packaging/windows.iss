@@ -30,7 +30,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 [Files]
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#AppBuildDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#AppBuildDir}\*"; DestDir: "{app}"; Excludes: "*.pyc,*.pyo"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
 Name: "{group}\FARP-Seg"; Filename: "{app}\FARP-Seg.exe"
 Name: "{autodesktop}\FARP-Seg"; Filename: "{app}\FARP-Seg.exe"; Tasks: desktopicon
