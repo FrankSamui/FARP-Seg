@@ -121,3 +121,7 @@ The desktop application saves each segmentation run in a separate output directo
 - `segment.json`: processing parameters, model information, and execution metadata.
 
 Export supports TIFF, NumPy, and HDF5. Labels use unsigned 32-bit integers, with **0** representing background. Exported volumes retain the input dimensions; when XY sampling is enabled, labels are restored to the input grid using nearest-neighbor expansion. Each export includes a JSON metadata file.
+
+## License
+
+FARP-Seg is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
