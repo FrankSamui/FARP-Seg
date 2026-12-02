@@ -1,0 +1,45 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+        default: v0.1.0
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build application
+        run: python packaging/build_windows.py
+      - name: Verify model inference
+        run: '& .\dist\FARP-Seg\runtime\python.exe .\dist\FARP-Seg\software\check_assets.py'
+      - name: Build installer
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging/windows.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify installation
+        shell: pwsh
+        run: |
+          $destination = Join-Path $env:RUNNER_TEMP 'FARP-Seg-check'
+          $setup = Get-Item release-assets/*setup.exe
+          $installed = Start-Process $setup.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOICONS',"/DIR=$destination" -WindowStyle Hidden -Wait -PassThru
+          if ($installed.ExitCode -ne 0) { throw 'Installation failed' }
+          & "$destination\runtime\python.exe" "$destination\software\check_assets.py"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $report = Join-Path $env:RUNNER_TEMP 'gui-check.json'
+          $gui = Start-Process "$destination\FARP-Seg.exe" -ArgumentList '--self-check',$report -WindowStyle Hidden -Wait -PassThru
+          if ($gui.ExitCode -ne 0 -or !(Test-Path $report)) { throw 'GUI validation failed' }
+      - name: Publish installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: gh release upload $env:RELEASE_TAG (Get-Item release-assets/*setup.exe).FullName --clobber
